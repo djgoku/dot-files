@@ -6,7 +6,7 @@
 # remains in config/mise/.
 [tools]
 pkl = "0.33.1"
-tombi = "1.11.3"
+tombi = "1.11.4"
 "packslip:github.com/jdx/hk" = "latest"
 
 [env]
