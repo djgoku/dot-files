@@ -5,8 +5,8 @@
 # Repo checks and workflow rendering use these project tools. Machine setup
 # remains in config/mise/.
 [tools]
-pkl = "0.33.1"
-tombi = "1.11.3"
+pkl = "0.33.2"
+tombi = "1.12.2"
 "packslip:github.com/jdx/hk" = "latest"
 
 [env]
