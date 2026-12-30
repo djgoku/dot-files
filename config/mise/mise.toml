@@ -14,6 +14,9 @@
 
 [settings]
 experimental = true
+# Shims sit ahead of /usr/bin, so a shim left by an installed but unselected tool, such as
+# conda:coreutils, starts mise for every `dirname` or `cat` a script runs.
+activate_shims = false
 lockfile = true
 lockfile_platforms = [
   "linux-arm64",
