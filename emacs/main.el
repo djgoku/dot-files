@@ -824,18 +824,18 @@ After downloading, restart eglot in affected buffers to pick up changes."
   ;; Schema Store: provide schema validation via LSP.
   (let ((catalog-file (locate-user-emacs-file "schema-store-catalog.json")))
     (if (file-exists-p catalog-file)
-        (let* ((json-object-type 'plist)
-               (json-array-type  'vector)
-               (json-key-type    'keyword)
-               (json-schemas     (plist-get (json-read-file catalog-file) :schemas)))
+        (let* ((catalog (with-temp-buffer
+                          (insert-file-contents catalog-file)
+                          (json-parse-buffer :object-type 'plist)))
+               (json-schemas (plist-get catalog :schemas)))
           (setq-default eglot-workspace-configuration
                         `(:json (:validate (:enable t)
                                            :schemas ,json-schemas)
-                          :yaml (:schemaStore (:enable t)
-                                 :validate t))))
+                                :yaml (:schemaStore (:enable t)
+                                                    :validate t))))
       (setq-default eglot-workspace-configuration
                     `(:yaml (:schemaStore (:enable t)
-                             :validate t)))))
+                                          :validate t)))))
   (add-to-list 'eglot-server-programs `((elixir-mode elixir-ts-mode heex-ts-mode)
                                         . ,(eglot-alternatives '(("expert" "--stdio") ("elixir-ls")))))
   :hook ((elixir-mode . eglot-ensure)
