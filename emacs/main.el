@@ -691,7 +691,12 @@ Press 'q' to exit and edit manually."
                      " n:next  p:prev  u:upper  l:lower  b:base  a:all  RET:current  r:resolve  E:ediff  q:quit"
                      'face 'mode-line-highlight))
         ;; Defer goto so it runs after save-place restores position
-        (run-with-timer 0 nil #'smerge-nav--goto-first-conflict))
+        (let ((buf (current-buffer)))
+          (run-with-timer 0 nil
+                          (lambda ()
+                            (when (buffer-live-p buf)
+                              (with-current-buffer buf
+                                (smerge-nav--goto-first-conflict)))))))
     (setq-local header-line-format smerge-nav-mode--old-header-line)))
 
 (defun smerge-nav--on-smerge-mode ()
