@@ -848,11 +848,11 @@ After downloading, restart eglot in affected buffers to pick up changes."
          (toml-ts-mode . eglot-ensure)
          (typescript-ts-mode . eglot-ensure)
          (yaml-ts-mode . eglot-ensure))
-  :bind(:map eglot-mode-map
-             ("C-c l r" . refactor-rename)
-             ("C-c l a" . refactor)
-             ("M-n" . flymake-goto-next-error)
-             ("M-p" . flymake-goto-prev-error))
+  :bind (:map eglot-mode-map
+              ("C-c l r" . refactor-rename)
+              ("C-c l a" . refactor)
+              ("C-c l n" . flymake-goto-next-error)
+              ("C-c l p" . flymake-goto-prev-error))
   :custom
   ;; Shutdown server after buffer kill
   (eglot-autoshutdown t)
