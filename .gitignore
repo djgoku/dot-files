@@ -16,14 +16,17 @@ emacs/.mc-lists.el
 emacs/.org-id-locations
 emacs/.time-zones.el
 emacs/bookmarks
+emacs/bookmarks.eld
 emacs/custom.el
 emacs/history
 emacs/places.eld
+emacs/project-window-list
 emacs/projects
 emacs/projects.eld
 emacs/recentf
 emacs/recentf.eld
 emacs/recall
+emacs/safari-tabs-pending.eld
 emacs/tramp
 
 # Emacs - auto-saves and backups
@@ -51,6 +54,7 @@ emacs/eshell/
 emacs/locks/
 emacs/request/
 emacs/snippets/
+emacs/tegami/
 emacs/transient/
 emacs/tree-sitter/
 emacs/tutorial/

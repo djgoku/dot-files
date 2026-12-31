@@ -95,8 +95,8 @@ Upstream reads with `magit-read-string-ns', which rejects whitespace."
   "Test we can execute a executable.
 Return nil if test execution fails."
   (condition-case err
-      (call-process command)
-    (error (warn (format "Testing executable '%s' failed with '%s'" command err)) nil)))
+      (call-process command nil nil nil "--version")
+    (error (warn "Testing executable '%s' failed with '%s'" command err) nil)))
 ;;; kkp
 ;; Kitty keyboard protocol in terminal frames, so Cmd arrives as `s-'.
 ;; Only acts on tty frames (via `tty-setup-hook'); GUI frames are untouched.
@@ -155,9 +155,16 @@ Return nil if test execution fails."
   :defer t
   :preface (setq-default kubectl-command (executable-find "kubectl"))
   :if kubectl-command)
+;;; ripgrep detection
+(defun johnny--setup-ripgrep ()
+  "Determine if ripgrep 'rg' or ripgrep-all 'rga' is installed"
+  (let ((maybe-executable (or (executable-find "rg") (executable-find "rga"))))
+    (if (and maybe-executable (johnny5-test-executable maybe-executable))
+        (setq johnny--maybe-ripgrep-executable maybe-executable)
+      (warn "ripgrep 'rg' nor ripgrep-all 'rga' were found in PATH"))))
+(johnny--setup-ripgrep)
 ;;; consult
 (use-package consult
-  :if johnny--maybe-ripgrep-executable
   :bind (("C-c m" . consult-man)
          ("C-c i" . consult-info)
          ([remap Info-search] . consult-info)
@@ -174,7 +181,8 @@ Return nil if test execution fails."
          ("s-f" . consult-line))
   :hook (completion-list-mode . consult-preview-at-point-mode)
   :init
-  (setq consult-ripgrep-args (concat johnny--maybe-ripgrep-executable " --null --line-buffered --color=never --max-columns=1000 --path-separator / --smart-case --no-heading --with-filename --line-number --search-zip" ripgrep--extra-args))
+  (when johnny--maybe-ripgrep-executable
+    (setq consult-ripgrep-args (concat johnny--maybe-ripgrep-executable " --null --line-buffered --color=never --max-columns=1000 --path-separator / --smart-case --no-heading --with-filename --line-number --search-zip" ripgrep--extra-args)))
   (setq register-preview-delay 0.5
         register-preview-function #'consult-register-format
         consult-async-min-input 1)
@@ -252,13 +260,6 @@ Return nil if test execution fails."
   :init
   (savehist-mode))
 ;;; ripgrep
-(defun johnny--setup-ripgrep ()
-  "Determine if ripgrep 'rg' or ripgrep-all 'rga' is installed"
-  (let ((maybe-executable (or (executable-find "rga") (executable-find "rg"))))
-    (if (and maybe-executable (johnny5-test-executable maybe-executable))
-        (setq johnny--maybe-ripgrep-executable maybe-executable)
-      (warn "ripgrep 'rg' nor ripgrep-all 'rga' were found in PATH"))))
-(johnny--setup-ripgrep)
 ;;;; affe
 (use-package affe
   :if johnny--maybe-ripgrep-executable
@@ -690,7 +691,12 @@ Press 'q' to exit and edit manually."
                      " n:next  p:prev  u:upper  l:lower  b:base  a:all  RET:current  r:resolve  E:ediff  q:quit"
                      'face 'mode-line-highlight))
         ;; Defer goto so it runs after save-place restores position
-        (run-with-timer 0 nil #'smerge-nav--goto-first-conflict))
+        (let ((buf (current-buffer)))
+          (run-with-timer 0 nil
+                          (lambda ()
+                            (when (buffer-live-p buf)
+                              (with-current-buffer buf
+                                (smerge-nav--goto-first-conflict)))))))
     (setq-local header-line-format smerge-nav-mode--old-header-line)))
 
 (defun smerge-nav--on-smerge-mode ()
@@ -715,6 +721,7 @@ Press 'q' to exit and edit manually."
 ;;; org
 ;; (org-narrow-to-subtree) C-x n s
 ;; (widen) C-x n w
+;; (org-sparse-tree) C-c / t - (filter to todos only)
 ;; C-u 0 M-x org-babel-remove-result-one-or-many will remove all result blocks in a buffer
 ;; M-x org-babel-execute-buffer will execute all src blocks in a buffer
 (use-package org
@@ -734,7 +741,8 @@ Press 'q' to exit and edit manually."
 (use-package ob-async
   :after org)
 ;;;; ob-elixir
-(use-package ob-elixir)
+(use-package ob-elixir
+  :after org)
 ;;;; org-gtd
 (use-package org-gtd
   :defer 2
@@ -816,18 +824,18 @@ After downloading, restart eglot in affected buffers to pick up changes."
   ;; Schema Store: provide schema validation via LSP.
   (let ((catalog-file (locate-user-emacs-file "schema-store-catalog.json")))
     (if (file-exists-p catalog-file)
-        (let* ((json-object-type 'plist)
-               (json-array-type  'vector)
-               (json-key-type    'keyword)
-               (json-schemas     (plist-get (json-read-file catalog-file) :schemas)))
+        (let* ((catalog (with-temp-buffer
+                          (insert-file-contents catalog-file)
+                          (json-parse-buffer :object-type 'plist)))
+               (json-schemas (plist-get catalog :schemas)))
           (setq-default eglot-workspace-configuration
                         `(:json (:validate (:enable t)
                                            :schemas ,json-schemas)
-                          :yaml (:schemaStore (:enable t)
-                                 :validate t))))
+                                :yaml (:schemaStore (:enable t)
+                                                    :validate t))))
       (setq-default eglot-workspace-configuration
                     `(:yaml (:schemaStore (:enable t)
-                             :validate t)))))
+                                          :validate t)))))
   (add-to-list 'eglot-server-programs `((elixir-mode elixir-ts-mode heex-ts-mode)
                                         . ,(eglot-alternatives '(("expert" "--stdio") ("elixir-ls")))))
   :hook ((elixir-mode . eglot-ensure)
@@ -840,11 +848,11 @@ After downloading, restart eglot in affected buffers to pick up changes."
          (toml-ts-mode . eglot-ensure)
          (typescript-ts-mode . eglot-ensure)
          (yaml-ts-mode . eglot-ensure))
-  :bind(:map eglot-mode-map
-             ("C-c l r" . refactor-rename)
-             ("C-c l a" . refactor)
-             ("M-n" . flymake-goto-next-error)
-             ("M-p" . flymake-goto-prev-error))
+  :bind (:map eglot-mode-map
+              ("C-c l r" . refactor-rename)
+              ("C-c l a" . refactor)
+              ("C-c l n" . flymake-goto-next-error)
+              ("C-c l p" . flymake-goto-prev-error))
   :custom
   ;; Shutdown server after buffer kill
   (eglot-autoshutdown t)
@@ -910,7 +918,9 @@ After downloading, restart eglot in affected buffers to pick up changes."
 ;;; elisp-demos
 (use-package elisp-demos
   :init
-  (advice-add 'describe-function-1 :after #'elisp-demos-advice-describe-function-1))
+  ;; `:after' advice adds usage examples once the help buffer is filled in.
+  (advice-add 'describe-function-1 :after #'elisp-demos-advice-describe-function-1)
+  (advice-add 'helpful-update :after #'elisp-demos-advice-helpful-update))
 ;;; pdf-tools
 (use-package pdf-tools
   :defer t
@@ -1029,7 +1039,7 @@ After downloading, restart eglot in affected buffers to pick up changes."
   ;;                                  parenthesized_expression subscript)))
   :config
   (require 'indent-bars-ts)             ; not needed with straight
-  :hook ((python-base-mode yaml-mode elixir-ts-mode) . indent-bars-mode))
+  :hook ((python-base-mode yaml-ts-mode elixir-ts-mode) . indent-bars-mode))
 ;;; jinx
 ;; If this errors when loading and enchant is installed try
 ;; elpaca-delete jinx
