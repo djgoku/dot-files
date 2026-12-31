@@ -1039,7 +1039,7 @@ After downloading, restart eglot in affected buffers to pick up changes."
   ;;                                  parenthesized_expression subscript)))
   :config
   (require 'indent-bars-ts)             ; not needed with straight
-  :hook ((python-base-mode yaml-mode elixir-ts-mode) . indent-bars-mode))
+  :hook ((python-base-mode yaml-ts-mode elixir-ts-mode) . indent-bars-mode))
 ;;; jinx
 ;; If this errors when loading and enchant is installed try
 ;; elpaca-delete jinx
