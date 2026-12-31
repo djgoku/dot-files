@@ -152,7 +152,7 @@
 (global-unset-key (kbd "<pinch>"))
 ;;;; setup-browse-url-browser-function
 (defun setup-browse-url-browser-function ()
-  (if (or (string-equal system-type "berkley-unix") (string-equal system-type "gnu/linux"))
+  (if (memq system-type '(berkeley-unix gnu/linux))
       (setq browse-url-browser-function #'browse-url-generic
             browse-url-generic-program "nyxt")
     (setq browse-url-browser-function #'browse-url-default-macosx-browser)))
