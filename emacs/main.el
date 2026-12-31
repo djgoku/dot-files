@@ -95,8 +95,8 @@ Upstream reads with `magit-read-string-ns', which rejects whitespace."
   "Test we can execute a executable.
 Return nil if test execution fails."
   (condition-case err
-      (call-process command)
-    (error (warn (format "Testing executable '%s' failed with '%s'" command err)) nil)))
+      (call-process command nil nil nil "--version")
+    (error (warn "Testing executable '%s' failed with '%s'" command err) nil)))
 ;;; kkp
 ;; Kitty keyboard protocol in terminal frames, so Cmd arrives as `s-'.
 ;; Only acts on tty frames (via `tty-setup-hook'); GUI frames are untouched.
@@ -155,9 +155,16 @@ Return nil if test execution fails."
   :defer t
   :preface (setq-default kubectl-command (executable-find "kubectl"))
   :if kubectl-command)
+;;; ripgrep detection
+(defun johnny--setup-ripgrep ()
+  "Determine if ripgrep 'rg' or ripgrep-all 'rga' is installed"
+  (let ((maybe-executable (or (executable-find "rg") (executable-find "rga"))))
+    (if (and maybe-executable (johnny5-test-executable maybe-executable))
+        (setq johnny--maybe-ripgrep-executable maybe-executable)
+      (warn "ripgrep 'rg' nor ripgrep-all 'rga' were found in PATH"))))
+(johnny--setup-ripgrep)
 ;;; consult
 (use-package consult
-  :if johnny--maybe-ripgrep-executable
   :bind (("C-c m" . consult-man)
          ("C-c i" . consult-info)
          ([remap Info-search] . consult-info)
@@ -174,7 +181,8 @@ Return nil if test execution fails."
          ("s-f" . consult-line))
   :hook (completion-list-mode . consult-preview-at-point-mode)
   :init
-  (setq consult-ripgrep-args (concat johnny--maybe-ripgrep-executable " --null --line-buffered --color=never --max-columns=1000 --path-separator / --smart-case --no-heading --with-filename --line-number --search-zip" ripgrep--extra-args))
+  (when johnny--maybe-ripgrep-executable
+    (setq consult-ripgrep-args (concat johnny--maybe-ripgrep-executable " --null --line-buffered --color=never --max-columns=1000 --path-separator / --smart-case --no-heading --with-filename --line-number --search-zip" ripgrep--extra-args)))
   (setq register-preview-delay 0.5
         register-preview-function #'consult-register-format
         consult-async-min-input 1)
@@ -252,13 +260,6 @@ Return nil if test execution fails."
   :init
   (savehist-mode))
 ;;; ripgrep
-(defun johnny--setup-ripgrep ()
-  "Determine if ripgrep 'rg' or ripgrep-all 'rga' is installed"
-  (let ((maybe-executable (or (executable-find "rga") (executable-find "rg"))))
-    (if (and maybe-executable (johnny5-test-executable maybe-executable))
-        (setq johnny--maybe-ripgrep-executable maybe-executable)
-      (warn "ripgrep 'rg' nor ripgrep-all 'rga' were found in PATH"))))
-(johnny--setup-ripgrep)
 ;;;; affe
 (use-package affe
   :if johnny--maybe-ripgrep-executable
