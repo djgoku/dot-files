@@ -721,6 +721,7 @@ Press 'q' to exit and edit manually."
 ;;; org
 ;; (org-narrow-to-subtree) C-x n s
 ;; (widen) C-x n w
+;; (org-sparse-tree) C-c / t - (filter to todos only)
 ;; C-u 0 M-x org-babel-remove-result-one-or-many will remove all result blocks in a buffer
 ;; M-x org-babel-execute-buffer will execute all src blocks in a buffer
 (use-package org
@@ -740,7 +741,8 @@ Press 'q' to exit and edit manually."
 (use-package ob-async
   :after org)
 ;;;; ob-elixir
-(use-package ob-elixir)
+(use-package ob-elixir
+  :after org)
 ;;;; org-gtd
 (use-package org-gtd
   :defer 2
