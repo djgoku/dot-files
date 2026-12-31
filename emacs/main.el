@@ -918,7 +918,9 @@ After downloading, restart eglot in affected buffers to pick up changes."
 ;;; elisp-demos
 (use-package elisp-demos
   :init
-  (advice-add 'describe-function-1 :after #'elisp-demos-advice-describe-function-1))
+  ;; `:after' advice adds usage examples once the help buffer is filled in.
+  (advice-add 'describe-function-1 :after #'elisp-demos-advice-describe-function-1)
+  (advice-add 'helpful-update :after #'elisp-demos-advice-helpful-update))
 ;;; pdf-tools
 (use-package pdf-tools
   :defer t
