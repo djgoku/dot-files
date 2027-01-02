@@ -1159,33 +1159,33 @@ url = "https://github.com/phiresky/ripgrep-all/releases/download/v0.10.10/ripgre
 url_api = "https://api.github.com/repos/phiresky/ripgrep-all/releases/assets/314433087"
 
 [[tools.aws-cli]]
-version = "2.44.10"
+version = "2.44.11"
 backend = "aqua:aws/aws-cli"
 specifiers = ["latest"]
 
 [tools.aws-cli."platforms.linux-arm64"]
-checksum = "blake3:c05fdd5240291c66d048e6d189fc3ba3c073bb8ae0b06f7634cdd56a09a1002c"
-url = "https://awscli.amazonaws.com/awscli-exe-linux-aarch64-2.44.10.zip"
+checksum = "blake3:dd6991bbd0e07b08c23eadea353022a3e94bcc4a598c9a2125a2edba81702b5c"
+url = "https://awscli.amazonaws.com/awscli-exe-linux-aarch64-2.44.11.zip"
 
 [tools.aws-cli."platforms.linux-arm64-musl"]
-checksum = "sha256:469277ce294bcdce45e03f076c04e86ff68baf06c9df4c8240b4b37607b7154b"
-url = "https://awscli.amazonaws.com/awscli-exe-linux-aarch64-2.44.10.zip"
+checksum = "sha256:663700dbba5c4ec99927bf5b05e136d57f58914f5cf19df19837a0b567d5064b"
+url = "https://awscli.amazonaws.com/awscli-exe-linux-aarch64-2.44.11.zip"
 
 [tools.aws-cli."platforms.linux-x64"]
-checksum = "sha256:63c906355a263ac275dad2bc812e2c22652822575b72ee521c3771a6b7c15765"
-url = "https://awscli.amazonaws.com/awscli-exe-linux-x86_64-2.44.10.zip"
+checksum = "sha256:0a301c0340efc9c099938a41205bd11c29df8e130716497551e6d69a0c41ff4b"
+url = "https://awscli.amazonaws.com/awscli-exe-linux-x86_64-2.44.11.zip"
 
 [tools.aws-cli."platforms.linux-x64-musl"]
-checksum = "sha256:63c906355a263ac275dad2bc812e2c22652822575b72ee521c3771a6b7c15765"
-url = "https://awscli.amazonaws.com/awscli-exe-linux-x86_64-2.44.10.zip"
+checksum = "sha256:0a301c0340efc9c099938a41205bd11c29df8e130716497551e6d69a0c41ff4b"
+url = "https://awscli.amazonaws.com/awscli-exe-linux-x86_64-2.44.11.zip"
 
 [tools.aws-cli."platforms.macos-arm64"]
-checksum = "sha256:8a885a000d5231cd92ca4a3e24ee1453940b26855167fbd71ff5e11ee65e5540"
-url = "https://awscli.amazonaws.com/AWSCLIV2-2.44.10.pkg"
+checksum = "sha256:0b10ae63dc56f1b45fbff90b3c1b65ae9bd4ce96a2daeba710c6775eea33548b"
+url = "https://awscli.amazonaws.com/AWSCLIV2-2.44.11.pkg"
 
 [tools.aws-cli."platforms.macos-x64"]
-checksum = "sha256:8a885a000d5231cd92ca4a3e24ee1453940b26855167fbd71ff5e11ee65e5540"
-url = "https://awscli.amazonaws.com/AWSCLIV2-2.44.10.pkg"
+checksum = "sha256:0b10ae63dc56f1b45fbff90b3c1b65ae9bd4ce96a2daeba710c6775eea33548b"
+url = "https://awscli.amazonaws.com/AWSCLIV2-2.44.11.pkg"
 
 [[tools."conda:git"]]
 version = "2.56.1"
@@ -1830,34 +1830,34 @@ url = "https://github.com/junegunn/fzf/releases/download/v0.77.0/fzf-0.77.0-darw
 url_api = "https://api.github.com/repos/junegunn/fzf/releases/assets/947283414"
 
 [[tools.packslip]]
-version = "1.13.0"
+version = "1.13.1"
 backend = "packslip:packslip.dev"
 specifiers = ["latest"]
 unsupported_platforms = ["macos-x64"]
 
 [tools.packslip."platforms.linux-arm64"]
-checksum = "sha256:75b3b5704f42b88a6b311e5e425c001b2baa2685f0d21f82e7c688d96b0110ad"
-url = "https://packslip.dev/v1.13.0/packslip-v1.13.0-linux-arm64.tar.xz"
+checksum = "sha256:267a5f76d730d3884c2d95f43f67dbca3320a12e8e7d01bfca1ff45598cb64f7"
+url = "https://packslip.dev/v1.13.1/packslip-v1.13.1-linux-arm64.tar.xz"
 signer = "sigstore-oidc:https://github.com/jdx/packslip/.github/workflows/release.yml"
 
 [tools.packslip."platforms.linux-arm64-musl"]
-checksum = "sha256:75b3b5704f42b88a6b311e5e425c001b2baa2685f0d21f82e7c688d96b0110ad"
-url = "https://packslip.dev/v1.13.0/packslip-v1.13.0-linux-arm64.tar.xz"
+checksum = "sha256:267a5f76d730d3884c2d95f43f67dbca3320a12e8e7d01bfca1ff45598cb64f7"
+url = "https://packslip.dev/v1.13.1/packslip-v1.13.1-linux-arm64.tar.xz"
 signer = "sigstore-oidc:https://github.com/jdx/packslip/.github/workflows/release.yml"
 
 [tools.packslip."platforms.linux-x64"]
-checksum = "sha256:5a43e20839192ceae8bcf34d07df9a29b9977c575b99513a2a02f2c085b8cf00"
-url = "https://packslip.dev/v1.13.0/packslip-v1.13.0-linux-x64.tar.xz"
+checksum = "sha256:a2109ff7d660a6e500cbf7688bab9799b3f85a628577d46de00515373416a7e7"
+url = "https://packslip.dev/v1.13.1/packslip-v1.13.1-linux-x64.tar.xz"
 signer = "sigstore-oidc:https://github.com/jdx/packslip/.github/workflows/release.yml"
 
 [tools.packslip."platforms.linux-x64-musl"]
-checksum = "sha256:5a43e20839192ceae8bcf34d07df9a29b9977c575b99513a2a02f2c085b8cf00"
-url = "https://packslip.dev/v1.13.0/packslip-v1.13.0-linux-x64.tar.xz"
+checksum = "sha256:a2109ff7d660a6e500cbf7688bab9799b3f85a628577d46de00515373416a7e7"
+url = "https://packslip.dev/v1.13.1/packslip-v1.13.1-linux-x64.tar.xz"
 signer = "sigstore-oidc:https://github.com/jdx/packslip/.github/workflows/release.yml"
 
 [tools.packslip."platforms.macos-arm64"]
-checksum = "sha256:df579cbed7674a71f3adb2b7dca6b76412af177c37bb12c01c31a01cda522963"
-url = "https://packslip.dev/v1.13.0/packslip-v1.13.0-darwin-arm64.tar.xz"
+checksum = "sha256:8465c96df381f8c8db605c6fc6d5141b9018134c61bd1dafe07c69b6d6ec1b9e"
+url = "https://packslip.dev/v1.13.1/packslip-v1.13.1-darwin-arm64.tar.xz"
 signer = "sigstore-oidc:https://github.com/jdx/packslip/.github/workflows/release.yml"
 
 [[tools."packslip:github.com/djgoku/misemacs-emacs-master"]]
